@@ -1,0 +1,92 @@
+### Sprint Board API Testing
+
+# Create a project
+POST http://localhost:3000/projects
+Content-Type: application/json
+
+{
+  "name": "Backend Intern Assignment",
+  "description": "Building the Sprint Board API"
+}
+
+###
+
+# List projects
+GET http://localhost:3000/projects
+
+###
+
+# Get project by ID
+GET http://localhost:3000/projects/1
+
+###
+
+# Create a task under project
+POST http://localhost:3000/projects/1/tasks
+Content-Type: application/json
+
+{
+  "title": "Set up database",
+  "description": "Initialize Prisma and SQLite",
+  "priority": "high",
+  "status": "todo",
+  "assignee": "intern"
+}
+
+###
+
+# List tasks under project with pagination and filtering
+GET http://localhost:3000/projects/1/tasks?status=todo&priority=high&page=1&limit=10
+
+###
+
+# Get task by ID
+GET http://localhost:3000/tasks/1
+
+###
+
+# Partial update task
+PATCH http://localhost:3000/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Set up SQLite database"
+}
+
+###
+
+# Valid status transition (todo -> in_progress)
+PATCH http://localhost:3000/tasks/1/status
+Content-Type: application/json
+
+{
+  "status": "in_progress"
+}
+
+###
+
+# Invalid status transition (todo -> done) - will throw 409
+# Re-create another task in 'todo' state first
+POST http://localhost:3000/projects/1/tasks
+Content-Type: application/json
+
+{
+  "title": "Another task",
+  "status": "todo"
+}
+
+### 
+
+# Assume the new task has ID 2
+PATCH http://localhost:3000/tasks/2/status
+Content-Type: application/json
+
+{
+  "status": "done"
+}
+
+###
+
+# Delete task
+DELETE http://localhost:3000/tasks/1
+

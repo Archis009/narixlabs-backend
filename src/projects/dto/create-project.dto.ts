@@ -5,7 +5,7 @@ export class CreateProjectDto {
   @ApiProperty({ example: 'My First Project' })
   @IsString()
   @IsNotEmpty()
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({ example: 'Description of my project' })
   @IsString()

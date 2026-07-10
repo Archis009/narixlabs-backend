@@ -6,5 +6,5 @@ export class UpdateTaskStatusDto {
   @ApiProperty({ enum: TaskStatus })
   @IsEnum(TaskStatus)
   @IsNotEmpty()
-  status: TaskStatus;
+  status!: TaskStatus;
 }

@@ -17,7 +17,7 @@ export class CreateTaskDto {
   @ApiProperty({ example: 'Implement login' })
   @IsString()
   @IsNotEmpty()
-  title: string;
+  title!: string;
 
   @ApiPropertyOptional({ example: 'Use JWT for login' })
   @IsString()
